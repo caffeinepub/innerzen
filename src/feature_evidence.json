@@ -1,0 +1,43 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-an-intro-sound-that-plays-when-the-user-starts-playback-in-the-guided-session-player-i-e-when-the-user-presses-the-primary-start-button-in-the-selected-session-view",
+      "featureTitle": "Add an intro sound that plays when the user starts playback in the Guided Session player (i.e., when the user presses the primary Start button in the selected session view).",
+      "files": [
+        "frontend/src/hooks/useIntroSound.ts",
+        "frontend/src/screens/GuidedSessionScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-store-the-intro-sound-as-a-static-frontend-asset-and-ensure-it-is-loaded-and-played-from-the-frontend-without-routing-through-the-backend",
+      "featureTitle": "Store the intro sound as a static frontend asset and ensure it is loaded and played from the frontend without routing through the backend.",
+      "files": [
+        "frontend/src/hooks/useIntroSound.ts",
+        "frontend/src/screens/GuidedSessionScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

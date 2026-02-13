@@ -1,0 +1,74 @@
+{
+  "kind": "build_request",
+  "title": "Add an intro sound that plays when starting a Guided Session",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "text": "Add an intro sound that plays when the user starts playback in the Guided Session player (i.e., when the user presses the primary Start button in the selected session view).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7",
+          "msg-8",
+          "msg-9"
+        ],
+        "quotes": [
+          "Intro sound",
+          "Adding an intro sound that plays at the start of a Guided Session."
+        ]
+      },
+      "acceptanceCriteria": [
+        "When a user has selected a guided session and presses the Start button, an intro sound plays immediately before/at the beginning of session playback.",
+        "The intro sound plays only once per session start (it does not loop and it does not re-trigger every second during the timer interval).",
+        "If the user pauses and resumes, the intro sound does not automatically replay on resume.",
+        "If the user returns to the session list and starts a session again, the intro sound plays again on that new start.",
+        "The feature works without any backend changes and without requiring Internet Identity login."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Store the intro sound as a static frontend asset and ensure it is loaded and played from the frontend without routing through the backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-8",
+          "msg-9"
+        ],
+        "quotes": [
+          "Intro sound",
+          "Adding an intro sound that plays at the start of a Guided Session."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A sound file is added under the frontend’s static assets (served directly by the frontend build) and is referenced by a stable path.",
+        "GuidedSessionScreen loads/plays the sound from the static asset path.",
+        "If the browser blocks autoplay, the sound still plays when triggered by the user’s Start button click (user gesture)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not add or modify backend canisters for this feature (backend/main.mo must remain unused for intro sound playback).",
+    "Do not edit files under frontend/src/components/ui or any paths listed as immutable in SYSTEM_CONTEXT."
+  ],
+  "nonGoals": [
+    "Do not implement mixing/merging multiple Sleep Sounds (e.g., playing Rain + Ocean simultaneously).",
+    "Do not add a new bottom navigation tab or a new standalone “Join Sound” screen/tool.",
+    "Do not add third-party audio libraries or external audio streaming services."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

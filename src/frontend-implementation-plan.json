@@ -1,0 +1,56 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Intro sound on Guided Session start",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "summary": "Play a one-time intro sound when the user presses Start to begin a guided session, without replaying on pause/resume.",
+      "acceptanceCriteria": [
+        "When a user has selected a guided session and presses the Start button, an intro sound plays immediately before/at the beginning of session playback.",
+        "The intro sound plays only once per session start (it does not loop and it does not re-trigger every second during the timer interval).",
+        "If the user pauses and resumes, the intro sound does not automatically replay on resume.",
+        "If the user returns to the session list and starts a session again, the intro sound plays again on that new start.",
+        "The feature works without any backend changes and without requiring Internet Identity login."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useIntroSound.ts",
+          "operation": "create",
+          "description": "Add a small React hook that lazily constructs and caches an HTMLAudioElement for the intro sound, and exposes a play() helper that is safe to call from a user-gesture click handler (e.g., resets currentTime, ensures non-looping, and ignores play() promise rejections when blocked)."
+        },
+        {
+          "path": "frontend/src/screens/GuidedSessionScreen.tsx",
+          "operation": "modify",
+          "description": "Integrate intro-sound playback into the primary Start button flow: call the intro sound play helper only when transitioning from not-playing to playing AND the session is at initial start (elapsedTime is 0). Ensure pause/resume does not retrigger the sound, and that selecting a session / going back to the list resets state so a new start plays the sound again."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Ship the intro sound as a static frontend asset and load/play it directly from the frontend build output.",
+      "acceptanceCriteria": [
+        "A sound file is added under the frontend’s static assets (served directly by the frontend build) and is referenced by a stable path.",
+        "GuidedSessionScreen loads/plays the sound from the static asset path.",
+        "If the browser blocks autoplay, the sound still plays when triggered by the user’s Start button click (user gesture)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/guided-session-intro.mp3",
+          "operation": "create",
+          "description": "Add the intro sound file as a static asset served by the frontend build (stable path), to be used by GuidedSessionScreen without routing through any backend canister."
+        },
+        {
+          "path": "frontend/src/hooks/useIntroSound.ts",
+          "operation": "modify",
+          "description": "Reference the static asset at frontend/public/assets/guided-session-intro.mp3 as the audio source used by the hook, so GuidedSessionScreen plays it directly from the frontend-served asset path."
+        },
+        {
+          "path": "frontend/src/screens/GuidedSessionScreen.tsx",
+          "operation": "modify",
+          "description": "Ensure GuidedSessionScreen triggers intro sound playback only from the Start button click handler (user gesture) using the hook, to satisfy autoplay restrictions while keeping playback entirely frontend-side."
+        }
+      ]
+    }
+  ]
+}

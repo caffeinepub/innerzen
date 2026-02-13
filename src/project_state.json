@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Design and build the \"InnerZen\" Android meditation app UI with an ultra-premium luxury aesthetic (dark mode, gradients, gold accents, glassmorphism) and key screens: Home, Breathing, Sleep Sounds, Profile, plus a Guided Session screen, including micro-animations and smooth transitions.",
+  "architectural_notes": [
+    "Target platform: Android meditation mobile app UI",
+    "Design system: minimal luxury dark mode (deep navy/midnight purple) with subtle gold accents, soft gradients, glassmorphism cards, soft glow effects",
+    "UX direction: calm, immersive, distraction-free premium wellness experience",
+    "Motion guidelines: micro-animations and smooth transitions (fade, scale, breathing glow loop)",
+    "Audio UX: support playing a short intro sound (local asset) when starting a Guided Session, aligned with the calm premium theme"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-the-innerzen-mobile-first-app-shell-with-navigation-between-four-screens-home-breathing-sleep-sounds-and-profile-using-a-premium-bottom-navigation-bar-soft-glow-icons-glassmorphism-background-and-smooth-fade-transitions-between-screens",
+      "title": "Create the InnerZen mobile-first app shell with navigation between four screens: Home, Breathing, Sleep Sounds, and Profile, using a premium bottom navigation bar (soft-glow icons, glassmorphism background) and smooth fade transitions between screens.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-global-visual-system-for-innerzen-soft-dark-mode-with-deep-navy-midnight-purple-gradients-and-subtle-gold-accents-glassmorphism-cards-soft-glow-effects-and-consistent-premium-spacing-throughout-all-screens",
+      "title": "Implement the global visual system for InnerZen: soft dark mode with deep navy + midnight purple gradients and subtle gold accents; glassmorphism cards; soft glow effects; and consistent premium spacing throughout all screens.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-typography-system-with-a-modern-sans-serif-for-ui-labels-and-an-elegant-serif-for-hero-text-and-quotes-apply-it-consistently-across-all-screens-including-the-exact-home-greeting-text-breathe-relax-heal-in-a-premium-hero-style-and-a-motivational-quote-in-an-elegant-serif-style",
+      "title": "Add a typography system with a modern sans-serif for UI/labels and an elegant serif for hero text and quotes; apply it consistently across all screens, including the exact Home greeting text “Breathe. Relax. Heal.” in a premium hero style and a motivational quote in an elegant serif style.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-home-screen-ui-full-screen-gradient-background-with-subtle-floating-light-particles-centered-hero-greeting-a-circular-glowing-start-meditation-button-a-daily-progress-ring-with-animation-and-a-motivational-quote-card-using-glassmorphism-styling",
+      "title": "Build the Home screen UI: full-screen gradient background with subtle floating light particles; centered hero greeting; a circular glowing “Start Meditation” button; a daily progress ring with animation; and a motivational quote card using glassmorphism styling.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-breathing-screen-ui-an-animated-glowing-orb-that-expands-contracts-in-a-smooth-breathing-loop-with-a-synced-pulse-timer-selector-with-options-1-3-5-10-minutes-minimal-soft-icon-controls-and-an-ambient-blurred-background-effect-consistent-with-the-luxury-theme",
+      "title": "Build the Breathing screen UI: an animated glowing orb that expands/contracts in a smooth breathing loop with a synced pulse; timer selector with options 1, 3, 5, 10 minutes; minimal soft-icon controls; and an ambient blurred background effect consistent with the luxury theme.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-sleep-sounds-screen-ui-large-rounded-sound-cards-for-rain-ocean-and-forest-a-soft-wave-background-animation-a-premium-play-pause-toggle-with-smooth-animation-and-a-volume-slider-with-a-subtle-glow-effect",
+      "title": "Build the Sleep Sounds screen UI: large rounded sound cards for Rain, Ocean, and Forest; a soft wave background animation; a premium play/pause toggle with smooth animation; and a volume slider with a subtle glow effect.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-profile-screen-ui-meditation-streak-counter-with-a-gold-highlight-treatment-total-minutes-meditated-and-minimal-stats-cards-with-soft-shadows-glassmorphism-styling-consistent-with-the-rest-of-the-app",
+      "title": "Build the Profile screen UI: meditation streak counter with a gold-highlight treatment, total minutes meditated, and minimal stats cards with soft shadows/glassmorphism styling consistent with the rest of the app.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-motion-system-across-the-app-fade-transitions-between-screens-smooth-scaling-interactions-for-buttons-and-a-soft-breathing-glow-loop-animation-reused-where-appropriate-including-the-breathing-orb-and-primary-ctas",
+      "title": "Implement the motion system across the app: fade transitions between screens, smooth scaling interactions for buttons, and a soft breathing glow loop animation (reused where appropriate, including the Breathing orb and primary CTAs).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-to-support-the-luxury-presentation-app-icon-subtle-texture-store-them-in-frontend-public-assets-generated-and-render-them-in-the-ui-where-appropriate-without-routing-images-through-the-backend",
+      "title": "Add generated static image assets to support the luxury presentation (app icon + subtle texture), store them in frontend/public/assets/generated, and render them in the UI where appropriate without routing images through the backend.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-guided-session-screen-component-new-file-that-matches-the-existing-innerzen-luxury-visual-system-dark-gradients-glassmorphism-cards-subtle-gold-accents-soft-glow-and-provides-a-simple-guided-session-experience-using-static-in-frontend-data-no-backend",
+      "title": "Add a new Guided Session screen component (new file) that matches the existing InnerZen luxury visual system (dark gradients, glassmorphism cards, subtle gold accents, soft glow) and provides a simple guided-session experience using static in-frontend data (no backend).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-the-guided-session-screen-into-the-existing-app-navigation-state-so-it-can-be-shown-via-the-existing-screen-switcher-with-fade-transitions",
+      "title": "Integrate the Guided Session screen into the existing App navigation state so it can be shown via the existing screen switcher with fade transitions.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-clear-entry-points-to-the-guided-session-screen-from-both-the-breathing-screen-and-the-sleep-sounds-screen-without-adding-a-new-bottom-navigation-tab",
+      "title": "Add clear entry points to the Guided Session screen from both the Breathing screen and the Sleep Sounds screen, without adding a new bottom navigation tab.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-intro-sound-that-plays-when-the-user-starts-playback-in-the-guided-session-player-i-e-when-the-user-presses-the-primary-start-button-in-the-selected-session-view",
+      "title": "Add an intro sound that plays when the user starts playback in the Guided Session player (i.e., when the user presses the primary Start button in the selected session view).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-store-the-intro-sound-as-a-static-frontend-asset-and-ensure-it-is-loaded-and-played-from-the-frontend-without-routing-through-the-backend",
+      "title": "Store the intro sound as a static frontend asset and ensure it is loaded and played from the frontend without routing through the backend.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create Home screen UI with luxury dark gradient background, floating light particles, greeting text, glowing Start Meditation button, daily progress ring, and motivational quote styling",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Create Breathing screen UI with animated glowing orb synced to breathing, pulse effects, timer selector (1/3/5/10 min), minimal controls, and ambient background blur",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create Sleep Sounds screen UI with large rounded sound cards (Rain/Ocean/Forest), soft wave background animation, premium play/pause control, and glowing volume slider",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create Profile screen UI with meditation streak counter (gold highlight), total minutes meditated, and minimal stats cards with soft shadows",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Define typography system combining modern sans-serif and elegant serif with premium spacing and consistent styling across screens",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Define motion system: fade transitions between screens, smooth scaling buttons, and soft breathing glow loop animation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add a Guided Session screen to complement the Breathing and Sleep features (premium luxury UI, consistent navigation and motion)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add a calming onboarding flow for InnerZen (premium luxury UI, smooth transitions)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add an intro sound that plays at the start of a Guided Session (e.g., chime/ambient tone)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "InnerZen",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
